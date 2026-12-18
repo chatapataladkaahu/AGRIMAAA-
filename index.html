@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Agrima ❤️ Rose & Heart</title>
+<style>
+body{margin:0;overflow:hidden;background:radial-gradient(circle,#1c0615 0%,#060108 100%);font-family:sans-serif}
+#top{position:fixed;top:12px;width:100%;text-align:center;color:#fbcfe8;font-size:13px;letter-spacing:1px;opacity:.9;pointer-events:none}
+#hud{position:fixed;top:40px;left:16px;color:#f9a8d4;font-size:12px;line-height:1.4;pointer-events:none}
+#hud b{font-size:24px;color:#fff;display:block;margin-bottom:8px}
+#hud span.m{font-size:18px;font-weight:700;color:#fff}
+#tag{position:fixed;bottom:76px;width:100%;text-align:center;pointer-events:none}
+#tag h1{margin:0;font-size:30px;letter-spacing:3px;color:#fff;text-shadow:0 0 12px #ff1e56,0 0 28px #ff5e9c}
+#tag p{margin:4px 0 0;font-size:13px;color:#fbcfe8;letter-spacing:1px}
+#btn{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff1e56,#ff5e9c);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-size:14px;font-weight:700;box-shadow:0 0 20px rgba(255,30,86,.65);cursor:pointer;z-index:20}
+</style>
+</head>
+<body>
+<div id="top">Language_of_Love — For Agrima ❤️</div>
+<div id="hud">sentences<b id="cnt">0</b>languages<div><span class="m">117</span> / 117</div></div>
+<div id="tag"><h1>AGRIMA ✨</h1><p id="sub">Blooming Rose For You 🌹</p></div>
+<button id="btn">Tap: Rose ↔ Heart ❤️</button>
+
+<script src="https://unpkg.com"></script>
+<script src="https://unpkg.com"></script>
+<script>
+const P=["I love you Agrima","Ti amo","Ich liebe dich","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Te amo","Je t'aime","Я тебя люблю","मैं तुमसे प्यार करता हूँ","હું તને પ્રેમ કરું છું","Nakupenda","Te iubesc","Jag älskar dig","Anh yêu em","Mahal kita","Ek is lief vir jou","Kocham cię","Agrima ❤️","Meri Jaan Agrima","Forever Yours","My Heart Agrima","Jeg elsker deg","Volim te","Σ'αγαπώ","Ik hou van jou","Te quiero","Ndimakukonda","Tiako ianao","Saya cinta kamu","Chan rak khun","Szeretlek","Miluji tě","Ljubim te","Të dua","Rakastan sinua","Amo-te","T'estimo","Maite zaitut","Би чамд хайртай","Ես քեզ սիրում եմ","მიყვარხარ","Səni sevirəm","دوستت دارم","म तिमीलाई माया गर्छु","මම ඔයාට ආදරෙයි","আমি তোমায় ভালোবাসি","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","मी तुझ्यावर प्रेम करतो","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","Aloha wau iā ʻoe","Ngiyakuthanda","Mo nifẹ rẹ","Ani ohev otach","Kuv hlub koj","Aku tresna sampeyan","Gihigugma tika","Mwen renmen ou","S'agapo","Obicham te","Ninakupenda"];
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+C.position.set(0,1.2,10.5);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setSize(innerWidth,innerHeight);R.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(R.domElement);
+const O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.enablePan=false;
+const cache={},G=new THREE.Group(),N=[];S.add(G);
+function tex(t,c,b){
+const k=t+c;if(cache[k])return cache[k];
+const cv=document.createElement('canvas');cv.width=256;cv.height=64;
+const x=cv.getContext('2d');x.font=(b?'bold 26px':'600 21px')+' sans-serif';
+x.fillStyle=c;x.textAlign='center';x.fillText(t,128,42);
+return cache[k]=new THREE.CanvasTexture(cv);
+}
+const total=720,cols=['#ff1e56','#ff4d79','#ff85a1','#ffb3c6','#ff0a54'];
+for(let i=0;i<total;i++){
+const ph=P[i%P.length],ag=ph.includes('Agrima'),stem=i>=620;
+const c=stem?'#4ade80':ag?'#ffffff':cols[i%cols.length];
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(ph,c,ag),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+const sc=ag?1.5:1.12;sp.scale.set(sc,sc*.25,1);
+let rx,ry,rz;
+if(!stem){
+const t=i/620,a=i*2.39996,r=.35+Math.pow(t,.75)*3.1,w=Math.sin(a*5+Math.floor(t*7))*.25*t;
+rx=Math.cos(a)*(r+w);ry=Math.sin(t*Math.PI)*1.35-t*.9+1.1;rz=Math.sin(a)*(r+w);
+}else{
+const st=(i-620)/100;rx=Math.sin(st*6)*.15;ry=-.2-st*3.6;rz=Math.cos(st*6)*.15;
+}
+const u=(i/total)*Math.PI*2,sh=.55+.45*Math.cbrt(((i*17)%100)/100);
+const hx=16*Math.pow(Math.sin(u),3)*.21*sh;
+const hy=(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))*.21*sh+.6;
+const hz=Math.sin(i*1.7)*1.4*(1-Math.abs(Math.cos(u))*.4)*sh;
+sp.position.set(rx,ry,rz);G.add(sp);
+N.push({sp,r:new THREE.Vector3(rx,ry,rz),h:new THREE.Vector3(hx,hy,hz)});
+}
+let sc=0;const iv=setInterval(()=>{sc+=437;if(sc>=13429){sc=13429;clearInterval(iv)}document.getElementById('cnt').textContent=sc.toLocaleString()},30);
+let target=0,prog=0,auto=true;
+const sub=document.getElementById('sub');
+function toggle(){target=target===0?1:0;sub.textContent=target===1?'My Heart Beats For Agrima ❤️':'Blooming Rose For You 🌹'}
+document.getElementById('btn').onclick=()=>{auto=false;toggle()};
+setInterval(()=>{if(auto)toggle()},5000);
+addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+const clk=new THREE.Clock();
+(function loop(){
+requestAnimationFrame(loop);
+const el=clk.getElapsedTime();
+prog+=(target-prog)*.04;
+const beat=1+Math.sin(el*5)*.04*prog;
+for(let i=0;i<N.length;i++){
+N[i].sp.position.lerpVectors(N[i].r,N[i].h,prog);
+N[i].sp.position.multiplyScalar(beat);
+}
+G.rotation.y+=.006;O.update();R.render(S,C);
+})();
+</script>
+</body>
+</html>
