@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
 <title>For Agrima ❤️ Rose & Heart</title>
 <style>
-body{margin:0;overflow:hidden;background:radial-gradient(circle,#1c0615 0%,#060108 100%);font-family:sans-serif}
-#top{position:fixed;top:12px;width:100%;text-align:center;color:#fbcfe8;font-size:13px;letter-spacing:1px;opacity:.9;pointer-events:none}
-#hud{position:fixed;top:40px;left:16px;color:#f9a8d4;font-size:12px;line-height:1.4;pointer-events:none}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#07010a !important;font-family:sans-serif;color-scheme:dark;touch-action:none}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1}
+#top{position:fixed;top:12px;width:100%;text-align:center;color:#fbcfe8;font-size:13px;letter-spacing:1px;opacity:.9;pointer-events:none;z-index:10}
+#hud{position:fixed;top:40px;left:16px;color:#f9a8d4;font-size:12px;line-height:1.4;pointer-events:none;z-index:10}
 #hud b{font-size:24px;color:#fff;display:block;margin-bottom:8px}
 #hud span.m{font-size:18px;font-weight:700;color:#fff}
-#tag{position:fixed;bottom:76px;width:100%;text-align:center;pointer-events:none}
+#tag{position:fixed;bottom:76px;width:100%;text-align:center;pointer-events:none;z-index:10}
 #tag h1{margin:0;font-size:30px;letter-spacing:3px;color:#fff;text-shadow:0 0 12px #ff1e56,0 0 28px #ff5e9c}
 #tag p{margin:4px 0 0;font-size:13px;color:#fbcfe8;letter-spacing:1px}
 #btn{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff1e56,#ff5e9c);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-size:14px;font-weight:700;box-shadow:0 0 20px rgba(255,30,86,.65);cursor:pointer;z-index:20}
@@ -21,64 +23,166 @@ body{margin:0;overflow:hidden;background:radial-gradient(circle,#1c0615 0%,#0601
 <div id="hud">sentences<b id="cnt">0</b>languages<div><span class="m">117</span> / 117</div></div>
 <div id="tag"><h1>AGRIMA ✨</h1><p id="sub">Blooming Rose For You 🌹</p></div>
 <button id="btn">Tap: Rose ↔ Heart ❤️</button>
+<canvas id="c"></canvas>
 
-<script src="https://unpkg.com"></script>
-<script src="https://unpkg.com"></script>
 <script>
-const P=["I love you Agrima","Ti amo","Ich liebe dich","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Te amo","Je t'aime","Я тебя люблю","मैं तुमसे प्यार करता हूँ","હું તને પ્રેમ કરું છું","Nakupenda","Te iubesc","Jag älskar dig","Anh yêu em","Mahal kita","Ek is lief vir jou","Kocham cię","Agrima ❤️","Meri Jaan Agrima","Forever Yours","My Heart Agrima","Jeg elsker deg","Volim te","Σ'αγαπώ","Ik hou van jou","Te quiero","Ndimakukonda","Tiako ianao","Saya cinta kamu","Chan rak khun","Szeretlek","Miluji tě","Ljubim te","Të dua","Rakastan sinua","Amo-te","T'estimo","Maite zaitut","Би чамд хайртай","Ես քեզ սիրում եմ","მიყვარხარ","Səni sevirəm","دوستت دارم","म तिमीलाई माया गर्छु","මම ඔයාට ආදරෙයි","আমি তোমায় ভালোবাসি","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","मी तुझ्यावर प्रेम करतो","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","Aloha wau iā ʻoe","Ngiyakuthanda","Mo nifẹ rẹ","Ani ohev otach","Kuv hlub koj","Aku tresna sampeyan","Gihigugma tika","Mwen renmen ou","S'agapo","Obicham te","Ninakupenda"];
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
-C.position.set(0,1.2,10.5);
-const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
-R.setSize(innerWidth,innerHeight);R.setPixelRatio(Math.min(devicePixelRatio,2));
-document.body.appendChild(R.domElement);
-const O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.enablePan=false;
-const cache={},G=new THREE.Group(),N=[];S.add(G);
-function tex(t,c,b){
-const k=t+c;if(cache[k])return cache[k];
-const cv=document.createElement('canvas');cv.width=256;cv.height=64;
-const x=cv.getContext('2d');x.font=(b?'bold 26px':'600 21px')+' sans-serif';
-x.fillStyle=c;x.textAlign='center';x.fillText(t,128,42);
-return cache[k]=new THREE.CanvasTexture(cv);
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, DPR;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cv.width = W * DPR;
+  cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
-const total=720,cols=['#ff1e56','#ff4d79','#ff85a1','#ffb3c6','#ff0a54'];
-for(let i=0;i<total;i++){
-const ph=P[i%P.length],ag=ph.includes('Agrima'),stem=i>=620;
-const c=stem?'#4ade80':ag?'#ffffff':cols[i%cols.length];
-const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(ph,c,ag),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-const sc=ag?1.5:1.12;sp.scale.set(sc,sc*.25,1);
-let rx,ry,rz;
-if(!stem){
-const t=i/620,a=i*2.39996,r=.35+Math.pow(t,.75)*3.1,w=Math.sin(a*5+Math.floor(t*7))*.25*t;
-rx=Math.cos(a)*(r+w);ry=Math.sin(t*Math.PI)*1.35-t*.9+1.1;rz=Math.sin(a)*(r+w);
-}else{
-const st=(i-620)/100;rx=Math.sin(st*6)*.15;ry=-.2-st*3.6;rz=Math.cos(st*6)*.15;
+window.addEventListener('resize', resize);
+resize();
+
+const P = [
+  "I love you Agrima", "Ti amo", "Ich liebe dich", "愛してる", "사랑해",
+  "我爱你", "أحبك", "Seni seviyorum", "Te amo", "Je t'aime",
+  "Я тебя люблю", "मैं तुमसे प्यार करता हूँ", "હું તને પ્રેમ કરું છું", "Nakupenda",
+  "Te iubesc", "Jag älskar dig", "Anh yêu em", "Mahal kita", "Ek is lief vir jou",
+  "Kocham cię", "Agrima ❤️", "Meri Jaan Agrima", "Forever Yours", "My Heart Agrima",
+  "Jeg elsker deg", "Volim te", "Σ'αγαπώ", "Ik hou van jou", "Te quiero",
+  "Tiako ianao", "Saya cinta kamu", "Chan rak khun", "Szeretlek", "Miluji tě",
+  "Ljubim te", "Të dua", "Rakastan sinua", "Amo-te", "T'estimo", "Maite zaitut",
+  "Səni sevirəm", "دوستت دارم", "म तिमीलाई माया गर्छु", "আমি তোমায় ভালোবাসি",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "मी तुझ्यावर प्रेम करतो", "நான் உன்னை காதலிக்கிறேன்",
+  "నేను నిన్ను ప్రేమిస్తున్నాను", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+  "Aloha wau iā ʻoe", "Ngiyakuthanda", "Mo nifẹ rẹ", "Kuv hlub koj", "Ninakupenda"
+];
+
+const total = 520;
+const cols = ['#ff1e56', '#ff4d79', '#ff85a1', '#ffb3c6', '#e11d48'];
+const pts = [];
+
+for (let i = 0; i < total; i++) {
+  const text = P[i % P.length];
+  const isAg = text.includes('Agrima');
+  const isStem = i >= 445;
+  const color = isStem ? '#4ade80' : isAg ? '#ffffff' : cols[i % cols.length];
+
+  // Rose 3D coordinates
+  let rx, ry, rz;
+  if (!isStem) {
+    const t = i / 445;
+    const a = i * 2.39996;
+    const r = 18 + Math.pow(t, 0.78) * 145;
+    const wave = Math.sin(a * 5 + Math.floor(t * 7)) * 12 * t;
+    rx = Math.cos(a) * (r + wave);
+    ry = -Math.sin(t * Math.PI) * 65 + t * 42 - 45;
+    rz = Math.sin(a) * (r + wave);
+  } else {
+    const st = (i - 445) / 75;
+    rx = Math.sin(st * 6) * 7;
+    ry = 15 + st * 165;
+    rz = Math.cos(st * 6) * 7;
+  }
+
+  // Heart 3D coordinates
+  const u = (i / total) * Math.PI * 2;
+  const sh = 0.55 + 0.45 * Math.cbrt(((i * 17) % 100) / 100);
+  const hx = 16 * Math.pow(Math.sin(u), 3) * 9.5 * sh;
+  const hy = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u)) * 9.5 * sh - 15;
+  const hz = Math.sin(i * 1.7) * 65 * (1 - Math.abs(Math.cos(u)) * 0.4) * sh;
+
+  pts.push({ text, isAg, color, rx, ry, rz, hx, hy, hz, x: rx, y: ry, z: rz });
 }
-const u=(i/total)*Math.PI*2,sh=.55+.45*Math.cbrt(((i*17)%100)/100);
-const hx=16*Math.pow(Math.sin(u),3)*.21*sh;
-const hy=(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))*.21*sh+.6;
-const hz=Math.sin(i*1.7)*1.4*(1-Math.abs(Math.cos(u))*.4)*sh;
-sp.position.set(rx,ry,rz);G.add(sp);
-N.push({sp,r:new THREE.Vector3(rx,ry,rz),h:new THREE.Vector3(hx,hy,hz)});
+
+// Counter animation
+let sc = 0;
+const cntEl = document.getElementById('cnt');
+const iv = setInterval(() => {
+  sc += 437;
+  if (sc >= 13429) { sc = 13429; clearInterval(iv); }
+  cntEl.textContent = sc.toLocaleString();
+}, 30);
+
+// Morph & Touch Drag controls
+let target = 0, prog = 0, auto = true;
+let rotY = 0, rotX = 0.15, dragging = false, lastX = 0, lastY = 0;
+const sub = document.getElementById('sub');
+
+function toggle() {
+  target = target === 0 ? 1 : 0;
+  sub.textContent = target === 1 ? 'My Heart Beats For Agrima ❤️' : 'Blooming Rose For You 🌹';
 }
-let sc=0;const iv=setInterval(()=>{sc+=437;if(sc>=13429){sc=13429;clearInterval(iv)}document.getElementById('cnt').textContent=sc.toLocaleString()},30);
-let target=0,prog=0,auto=true;
-const sub=document.getElementById('sub');
-function toggle(){target=target===0?1:0;sub.textContent=target===1?'My Heart Beats For Agrima ❤️':'Blooming Rose For You 🌹'}
-document.getElementById('btn').onclick=()=>{auto=false;toggle()};
-setInterval(()=>{if(auto)toggle()},5000);
-addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
-const clk=new THREE.Clock();
-(function loop(){
-requestAnimationFrame(loop);
-const el=clk.getElapsedTime();
-prog+=(target-prog)*.04;
-const beat=1+Math.sin(el*5)*.04*prog;
-for(let i=0;i<N.length;i++){
-N[i].sp.position.lerpVectors(N[i].r,N[i].h,prog);
-N[i].sp.position.multiplyScalar(beat);
+document.getElementById('btn').onclick = () => { auto = false; toggle(); };
+setInterval(() => { if (auto) toggle(); }, 5000);
+
+cv.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('pointerup', () => { dragging = false; });
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  rotY += (e.clientX - lastX) * 0.008;
+  rotX = Math.max(-0.8, Math.min(0.8, rotX + (e.clientY - lastY) * 0.006));
+  lastX = e.clientX; lastY = e.clientY;
+});
+
+let t0 = performance.now();
+function draw(now) {
+  requestAnimationFrame(draw);
+  const el = (now - t0) * 0.001;
+  prog += (target - prog) * 0.045;
+  const beat = 1 + Math.sin(el * 5) * 0.045 * prog;
+  if (!dragging) rotY += 0.007;
+
+  // Deep dark radial glow
+  const bg = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.7);
+  bg.addColorStop(0, '#220618');
+  bg.addColorStop(1, '#07010a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+  const fov = 420;
+  const proj = [];
+
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    p.x += ((p.rx + (p.hx - p.rx) * prog) * beat - p.x) * 0.15;
+    p.y += ((p.ry + (p.hy - p.ry) * prog) * beat - p.y) * 0.15;
+    p.z += ((p.rz + (p.hz - p.rz) * prog) * beat - p.z) * 0.15;
+
+    // 3D rotation
+    const x1 = p.x * cosY - p.z * sinY;
+    const z1 = p.z * cosY + p.x * sinY;
+    const y2 = p.y * cosX - z1 * sinX;
+    const z2 = z1 * cosX + p.y * sinX;
+
+    const scale = fov / (fov + z2 + 260);
+    if (scale > 0.1) {
+      proj.push({
+        sx: W / 2 + x1 * scale,
+        sy: H / 2 + y2 * scale - 15,
+        z: z2,
+        scale,
+        p
+      });
+    }
+  }
+
+  proj.sort((a, b) => b.z - a.z);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  for (let i = 0; i < proj.length; i++) {
+    const item = proj[i];
+    const alpha = Math.max(0.2, Math.min(1, (item.scale - 0.35) * 1.4));
+    const size = Math.round((item.p.isAg ? 13 : 10) * item.scale);
+    if (size < 6) continue;
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = item.p.color;
+    ctx.font = (item.p.isAg ? 'bold ' : '') + size + 'px sans-serif';
+    ctx.fillText(item.p.text, item.sx, item.sy);
+  }
+  ctx.globalAlpha = 1;
 }
-G.rotation.y+=.006;O.update();R.render(S,C);
-})();
+requestAnimationFrame(draw);
 </script>
 </body>
 </html>
