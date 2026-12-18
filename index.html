@@ -64,7 +64,7 @@ window.sv=m=>{tH=0;if(m==='bud'){tB=1;rX=.25;cZ=3.6;cY=.2}else if(m==='stem'){tB
 window.th=()=>{tH=tH>.5?0:1;if(tH>0){tB=0;rX=.15;cZ=4.1;cY=.15}else{rX=.58;cZ=3.6}};
 cv.onpointerdown=e=>{dr=true;lX=e.clientX;lY=e.clientY;if(ft){ft=false;tm(true)}};onpointerup=()=>dr=false;
 onpointermove=e=>{if(!dr)return;rY+=(e.clientX-lX)*.01;rX=Math.max(-.4,Math.min(1.35,rX+(e.clientY-lY)*.008));lX=e.clientX;lY=e.clientY};
-function mvp(ry,rx,cz,cy){const f=1/Math.tan(.48),a=W/H,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);return new Float32Array([f/a*cy1,f*sx1*sy1,-cx1*sy1,-cx1*sy1,0,f*cx1,sx1,sx1,f/a*sy1,-f*sx1*cy1,cx1*cy1,cx1*cy1,0,-f*cy,cz,cz])}
+function mvp(ry,rx,cz,cy){const f=1/Math.tan(.48),a=W/H,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx),zn=.1,zf=50,q=(zf+zn)/(zn-zf),qn=2*zf*zn/(zn-zf);return new Float32Array([f/a*cy1,f*sx1*sy1,cx1*sy1*q,cx1*sy1,0,f*cx1,-sx1*q,-sx1,f/a*sy1,-f*sx1*cy1,-cx1*cy1*q,-cx1*cy1,0,-f*cy,-cz*q+qn,cz])}
 let t0=performance.now();(function lp(nw){requestAnimationFrame(lp);const el=(nw-t0)*.001;cB+=(tB-cB)*.05;cH+=(tH-cH)*.05;if(!dr)rY+=.006;gl.clearColor(.015,.004,.028,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uM,false,mvp(rY,rX,cZ,cY));gl.uniform1f(uB,cB);gl.uniform1f(uH,cH);gl.uniform1f(uT,1+Math.sin(el*5)*.04*cH);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0)})(t0);
 </script>
 </body>
