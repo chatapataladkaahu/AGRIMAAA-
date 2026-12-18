@@ -1,91 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="dark" />
-<title>For Agrima ❤️ Rose & Heart</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>For Agrima ❤️</title>
 <style>
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#060109 !important;font-family:sans-serif;color-scheme:dark;touch-action:none}
-canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1}
-#top{position:fixed;top:12px;width:100%;text-align:center;color:#fbcfe8;font-size:13px;letter-spacing:1.2px;opacity:.9;pointer-events:none;z-index:10}
-#hud{position:fixed;top:40px;left:16px;color:#f9a8d4;font-size:12px;line-height:1.4;pointer-events:none;z-index:10}
-#hud b{font-size:24px;color:#fff;display:block;margin-bottom:8px}
-#hud span.m{font-size:18px;font-weight:700;color:#fff}
-#topBtns{position:fixed;top:38px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:25}
-.pill{background:rgba(255,30,86,.22);border:1px solid rgba(255,133,161,.5);color:#fff;padding:7px 12px;border-radius:20px;font-size:12px;backdrop-filter:blur(6px);cursor:pointer}
-#tag{position:fixed;bottom:78px;width:100%;text-align:center;pointer-events:none;z-index:10}
-#tag h1{margin:0;font-size:32px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px #ff1e56,0 0 32px #ff5e9c}
-#tag p{margin:4px 0 0;font-size:13px;color:#fbcfe8;letter-spacing:1px}
-#btn{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff1e56,#ff5e9c);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-size:14px;font-weight:700;box-shadow:0 0 22px rgba(255,30,86,.75);cursor:pointer;z-index:20}
-#modal{display:none;position:fixed;inset:0;background:rgba(5,1,8,.8);backdrop-filter:blur(8px);z-index:40;align-items:center;justify-content:center;padding:24px}
-#card{max-width:340px;background:linear-gradient(145deg,#2d0a20,#12040f);border:1px solid rgba(255,133,161,.5);border-radius:22px;padding:24px;text-align:center;color:#fff;box-shadow:0 0 35px rgba(255,30,86,.45)}
-#card h2{margin:0 0 10px;color:#ff85a1;font-size:22px}
-#card p{margin:0 0 18px;font-size:14px;line-height:1.6;color:#fce7f3}
-#closeBtn{background:#ff1e56;color:#fff;border:none;padding:9px 22px;border-radius:20px;font-weight:700;cursor:pointer}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#040107!important;font-family:sans-serif;color-scheme:dark;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+#top{position:fixed;top:10px;width:100%;text-align:center;color:#e9d5ff;font-size:12px;letter-spacing:1px;opacity:.85;pointer-events:none;z-index:10}
+#hud{position:fixed;top:36px;left:16px;color:#d8b4fe;font-size:12px;line-height:1.35;pointer-events:none;z-index:10}
+#hud b{font-size:24px;color:#fff}#hud span{font-size:12px;opacity:.65}#hud .m{font-size:18px;font-weight:700;color:#fff;opacity:1}
+#btns{position:fixed;top:36px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:25}
+.p{background:rgba(236,72,153,.22);border:1px solid rgba(244,114,182,.5);color:#fff;padding:7px 13px;border-radius:20px;font-size:12px;backdrop-filter:blur(6px);cursor:pointer}
+#tag{position:fixed;bottom:74px;width:100%;text-align:center;pointer-events:none;z-index:10}
+#tag h1{margin:0;font-size:28px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px #ec4899,0 0 30px #a855f7}
+#leg{position:fixed;bottom:18px;left:14px;display:flex;gap:10px;font-size:12px;color:#e2e8f0;z-index:20}
+#leg span{display:flex;align-items:center;gap:4px;cursor:pointer;padding:4px 5px}
+.d{width:8px;height:8px;border-radius:50%;display:inline-block}
+#btn{position:fixed;bottom:16px;right:14px;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;border:none;padding:9px 15px;border-radius:20px;font-size:12px;font-weight:700;box-shadow:0 0 18px rgba(236,72,153,.65);cursor:pointer;z-index:20}
+#mod{display:none;position:fixed;inset:0;background:rgba(4,1,7,.84);backdrop-filter:blur(10px);z-index:40;align-items:center;justify-content:center;padding:22px}
+#crd{max-width:340px;background:linear-gradient(145deg,#2b081e,#11030d);border:1px solid rgba(244,114,182,.55);border-radius:24px;padding:26px 22px;text-align:center;color:#fff;box-shadow:0 0 40px rgba(236,72,153,.5)}
+#crd h2{margin:0 0 12px;color:#f472b6;font-size:22px}#crd p{margin:0 0 18px;font-size:14.5px;line-height:1.7;color:#fce7f3;font-style:italic}
+#cls{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;border:none;padding:10px 24px;border-radius:20px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="top">Language_of_Love — For Agrima ❤️</div>
-<div id="hud">sentences<b id="cnt">0</b>languages<div><span class="m">117</span> / 117</div></div>
-<div id="topBtns"><button class="pill" id="mBtn">🎵 Music: Tap</button><button class="pill" id="nBtn">💌 Note</button></div>
-<div id="tag"><h1>AGRIMA ✨</h1><p id="sub">Blooming Rose For You 🌹</p></div>
-<button id="btn">Tap: Rose ↔ Heart ❤️</button>
-<div id="modal"><div id="card"><h2>For You, Agrima ❤️</h2><p>Chahe 117 languages hon ya hazaaron lafz, har ek ka matlab sirf tum ho. You make everything brighter just by being you. ✨🌹</p><button id="closeBtn">Close ❤️</button></div></div>
-<canvas id="c"></canvas>
+<div id="hud"><div>sentences</div><div><b id="cnt">0</b> <span>/ 22,186</span></div><div style="margin-top:6px">languages</div><div><span class="m">117</span> <span>/ 117</span></div></div>
+<div id="btns"><button class="p" id="mB">🎵 Music: Tap</button><button class="p" id="nB">💌 Read Note</button></div>
+<div id="tag"><h1>AGRIMA ✨</h1></div>
+<div id="leg"><span onclick="sv('bud')"><i class="d" style="background:#f472b6"></i>bud</span><span onclick="sv('stem')"><i class="d" style="background:#4ade80"></i>stem</span><span onclick="sv('bloom')"><i class="d" style="background:#c084fc"></i>bloom</span><span onclick="sv('heart')"><i class="d" style="background:#ff1e56"></i>heart</span></div>
+<button id="btn" onclick="th()">Rose ↔ Heart ❤️</button>
+<div id="mod"><div id="crd"><h2>For Agrima ❤️</h2><p>"Duniya ki 117 zubaanon mein 22,186 baar 'I love you' likh bhi doon, phir bhi wo ehsaas kam pad jayega jo tumhare hone se milta hai.<br><br>Tumhari ek muskurahat meri poori duniya roshan kar deti hai... Hamesha aise hi hasti rehna, meri jaan. 🌹✨"</p><button id="cls">Always Yours ❤️</button></div></div>
+<canvas id="gl"></canvas>
 <script>
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let W,H,DPR;
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
-addEventListener('resize',resize);resize();
-let ac=null,play=false,ni=0;
-const mel=[523.25,659.25,783.99,987.77,880,783.99,659.25,587.33,659.25,783.99,659.25,523.25];
-function nextNote(){if(!play||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=mel[ni++%mel.length];const t=ac.currentTime;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.06,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.45);setTimeout(nextNote,650)}
-const mBtn=document.getElementById('mBtn');
-function togM(f){if(!ac)ac=new(AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();play=f!==undefined?f:!play;mBtn.textContent=play?'🎵 Music: On':'🎵 Music: Off';if(play)nextNote()}
-mBtn.onclick=e=>{e.stopPropagation();togM()};
-const modal=document.getElementById('modal');
-document.getElementById('nBtn').onclick=e=>{e.stopPropagation();modal.style.display='flex'};
-document.getElementById('closeBtn').onclick=()=>modal.style.display='none';
-const P=["I love you Agrima","Ti amo","Ich liebe dich","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Te amo","Je t'aime","Я тебя люблю","मैं तुमसे प्यार करता हूँ","હું તને પ્રેમ કરું છું","Nakupenda","Te iubesc","Jag älskar dig","Anh yêu em","Mahal kita","Ek is lief vir jou","Kocham cię","Agrima ❤️","Meri Jaan Agrima","Forever Yours","My Heart Agrima","Jeg elsker deg","Volim te","Σ'αγαπώ","Ik hou van jou","Te quiero","Tiako ianao","Saya cinta kamu","Chan rak khun","Szeretlek","Miluji tě","Ljubim te","Të dua","Rakastan sinua","Amo-te","T'estimo","Maite zaitut","Səni sevirəm","دوستت دارم","म तिमीलाई माया गर्छु","আমি তোমায় ভালোবাসি","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","मी तुझ्यावर प्रेम करतो","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","Aloha wau iā ʻoe","Ngiyakuthanda","Mo nifẹ rẹ","Kuv hlub koj","Ninakupenda"];
-const tot=520,cols=['#ff1e56','#ff4d79','#ff85a1','#ffb3c6','#e11d48'],pts=[];
-for(let i=0;i<tot;i++){
-const tx=P[i%P.length],ag=tx.includes('Agrima'),st=i>=445,c=st?'#4ade80':ag?'#fff':cols[i%cols.length];
-let rx,ry,rz;
-if(!st){const t=i/445,a=i*2.39996,r=18+Math.pow(t,.78)*148,w=Math.sin(a*5+Math.floor(t*7))*12*t;rx=Math.cos(a)*(r+w);ry=-Math.sin(t*Math.PI)*66+t*42-45;rz=Math.sin(a)*(r+w)}
-else{const s=(i-445)/75;rx=Math.sin(s*6)*7;ry=15+s*165;rz=Math.cos(s*6)*7}
-const u=(i/tot)*Math.PI*2,sh=.55+.45*Math.cbrt(((i*17)%100)/100);
-const hx=16*Math.pow(Math.sin(u),3)*9.6*sh,hy=-(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))*9.6*sh-15,hz=Math.sin(i*1.7)*65*(1-Math.abs(Math.cos(u))*.4)*sh;
-pts.push({tx,ag,c,rx,ry,rz,hx,hy,hz,x:rx,y:ry,z:rz});
-}
-const flies=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2,vx:(Math.random()-.5)*.4,vy:-.2-Math.random()*.4,a:Math.random()*6.28})),bursts=[];
-function spawn(x,y,n=6){for(let i=0;i<n;i++)bursts.push({x,y,vx:(Math.random()-.5)*3.2,vy:-1.5-Math.random()*2.5,l:1,s:12+Math.random()*10,ch:Math.random()>.3?'❤️':'✨'})}
-let sc=0;const iv=setInterval(()=>{sc+=437;if(sc>=13429){sc=13429;clearInterval(iv)}document.getElementById('cnt').textContent=sc.toLocaleString()},30);
-let tgt=0,prg=0,auto=true,rY=0,rX=.15,drag=false,lX=0,lY=0,ft=true;
-const sub=document.getElementById('sub');
-function tog(){tgt=tgt===0?1:0;sub.textContent=tgt===1?'My Heart Beats For Agrima ❤️':'Blooming Rose For You 🌹';spawn(W/2,H/2,12)}
-document.getElementById('btn').onclick=e=>{e.stopPropagation();auto=false;tog()};
-setInterval(()=>{if(auto)tog()},5000);
-cv.onpointerdown=e=>{drag=true;lX=e.clientX;lY=e.clientY;spawn(e.clientX,e.clientY,5);if(ft){ft=false;togM(true)}};
-onpointerup=()=>drag=false;
-onpointermove=e=>{if(!drag)return;rY+=(e.clientX-lX)*.008;rX=Math.max(-.8,Math.min(.8,rX+(e.clientY-lY)*.006));if(Math.random()>.65)spawn(e.clientX,e.clientY,1);lX=e.clientX;lY=e.clientY};
-let t0=performance.now();
-(function draw(now){
-requestAnimationFrame(draw);
-const el=(now-t0)*.001;prg+=(tgt-prg)*.045;const beat=1+Math.sin(el*5)*.045*prg;if(!drag)rY+=.007;
-const bg=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.72);bg.addColorStop(0,'#26061b');bg.addColorStop(1,'#060109');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-for(const f of flies){f.x+=f.vx;f.y+=f.vy;f.a+=.04;if(f.y<-10){f.y=H+10;f.x=Math.random()*W}ctx.globalAlpha=.25+Math.sin(f.a)*.25;ctx.fillStyle='#f9a8d4';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.28);ctx.fill()}
-const cY=Math.cos(rY),sY=Math.sin(rY),cX=Math.cos(rX),sX=Math.sin(rX),fov=420,proj=[];
-for(let i=0;i<pts.length;i++){
-const p=pts[i];p.x+=((p.rx+(p.hx-p.rx)*prg)*beat-p.x)*.15;p.y+=((p.ry+(p.hy-p.ry)*prg)*beat-p.y)*.15;p.z+=((p.rz+(p.hz-p.rz)*prg)*beat-p.z)*.15;
-const x1=p.x*cY-p.z*sY,z1=p.z*cY+p.x*sY,y2=p.y*cX-z1*sX,z2=z1*cX+p.y*sX,sc=fov/(fov+z2+260);
-if(sc>.1)proj.push({sx:W/2+x1*sc,sy:H/2+y2*sc-15,z:z2,sc,p});
-}
-proj.sort((a,b)=>b.z-a.z);ctx.textAlign='center';ctx.textBaseline='middle';
-for(let i=0;i<proj.length;i++){const it=proj[i],sz=Math.round((it.p.ag?13:10)*it.sc);if(sz<6)continue;ctx.globalAlpha=Math.max(.22,Math.min(1,(it.sc-.35)*1.4));ctx.fillStyle=it.p.c;ctx.font=(it.p.ag?'bold ':'')+sz+'px sans-serif';ctx.fillText(it.p.tx,it.sx,it.sy)}
-for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.x+=b.vx;b.y+=b.vy;b.l-=.022;if(b.l<=0){bursts.splice(i,1);continue}ctx.globalAlpha=b.l;ctx.font=Math.round(b.s)+'px sans-serif';ctx.fillText(b.ch,b.x,b.y)}
-ctx.globalAlpha=1;
-})(t0);
+const cv=document.getElementById('gl'),gl=cv.getContext('webgl',{antialias:true});
+let W,H,D;function rz(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height)}addEventListener('resize',rz);rz();
+let ac=null,pl=false,ci=0;const ch=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];
+function pc(){if(!pl||!ac)return;const c=ch[ci++%ch.length],t=ac.currentTime,f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=560;f.connect(ac.destination);c.forEach((v,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i?'triangle':'sine';o.frequency.value=v;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.022,t+.7);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(g);g.connect(f);o.start(t);o.stop(t+3.3)});setTimeout(pc,2600)}
+const mB=document.getElementById('mB');function tm(f){if(!ac)ac=new(AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();pl=f!==undefined?f:!pl;mB.textContent=pl?'🎵 Music: On':'🎵 Music: Off';if(pl)pc()}
+mB.onclick=e=>{e.stopPropagation();tm()};const md=document.getElementById('mod');document.getElementById('nB').onclick=e=>{e.stopPropagation();md.style.display='flex'};document.getElementById('cls').onclick=()=>md.style.display='none';
+const tC=document.createElement('canvas');tC.width=tC.height=1024;const tx=tC.getContext('2d');tx.fillStyle='#190412';tx.fillRect(0,0,1024,1024);
+const wd=["I love you Agrima","Ti amo","Ich liebe dich","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Te amo","Je t'aime","Я тебя люблю","मैं तुमसे प्यार करता हूँ","હું તને પ્રેમ કરું છું","Nakupenda","Te iubesc","Jag älskar dig","Anh yêu em","Mahal kita","Kocham cię","Agrima ❤️","Ljubim te","Të dua","Es tevi mīlu","Rakastan sinua","Volim te","Meri Jaan Agrima"];
+tx.font='bold 15px sans-serif';let wi=0;for(let y=14;y<1024;y+=18){let x=y%36?-40:0;while(x<1024){const w=wd[wi++%wd.length];tx.fillStyle=w.includes('Agrima')?'rgba(255,255,255,.95)':'rgba(255,180,220,'+(.45+Math.random()*.45)+')';tx.fillText(w,x,y);x+=tx.measureText(w).width+10}}
+const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tC);gl.generateMipmap(gl.TEXTURE_2D);
+const vs=`attribute vec3 aR,aB,aH,aC;attribute vec2 aU;attribute float aE;uniform mat4 uM;uniform float uB,uH,uT;varying vec2 vU;varying vec3 vC;varying float vE;void main(){gl_Position=uM*vec4(mix(mix(aR,aB,uB),aH,uH)*uT,1.0);vU=aU;vC=aC;vE=aE;}`;
+const fs=`precision mediump float;uniform sampler2D uT;varying vec2 vU;varying vec3 vC;varying float vE;void main(){vec4 t=texture2D(uT,vU);gl_FragColor=vec4(vC*(.45+t.r*1.15)+vec3(1.,.82,.92)*pow(vE,3.)*.85,.94);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const R=[],B=[],H3=[],C=[],U=[],E=[],I=[];
+function gr(rw,cl,fn){const bs=R.length/3;for(let r=0;r<=rw;r++)for(let c=0;c<=cl;c++){const u=c/cl,v=r/rw,d=fn(u,v);R.push(...d.r);B.push(...d.b);H3.push(...d.h);C.push(...d.c);U.push(u*2.2,v*2.2);E.push(Math.max(Math.abs(u-.5)*2,v))}for(let r=0;r<rw;r++)for(let c=0;c<cl;c++){const a=bs+r*(cl+1)+c,b=a+1,d=a+cl+1,e=d+1;I.push(a,b,d,b,e,d)}}
+const ly=[{n:5,rb:.12,rs:.35,hb:.55,ht:.85,op:.25,c:[.85,.15,.45]},{n:7,rb:.22,rs:.55,hb:.45,ht:.75,op:.48,c:[.92,.22,.55]},{n:9,rb:.32,rs:.78,hb:.32,ht:.58,op:.75,c:[.96,.30,.64]},{n:11,rb:.42,rs:1.02,hb:.18,ht:.38,op:1.05,c:[.90,.28,.66]},{n:13,rb:.50,rs:1.25,hb:.05,ht:.18,op:1.32,c:[.82,.25,.65]},{n:15,rb:.56,rs:1.42,hb:-.08,ht:-.02,op:1.55,c:[.72,.22,.62]}];
+let pid=0;ly.forEach((L,li)=>{for(let p=0;p<L.n;p++){const a0=(p/L.n)*6.283+li*.45,id=pid++;gr(8,8,(u,v)=>{const un=(u-.5)*2,w=Math.sin(v*2.57+.22)*(.42+li*.04),a=a0+un*w,cp=Math.sin(v*3.14)*(.16+li*.03)*(1-un*un*.6),cl=v>.72?Math.pow(v-.72,1.5)*.9*L.op:0,r=L.rb+v*L.rs*L.op+cp+cl,y=L.hb+(L.ht-L.hb)*Math.sin(v*2.04)-v*v*.38*L.op+Math.sin(un*3)*.03*v,rb=.08+Math.sin(v*3.14)*(.28+li*.04),yb=-.1+v*(1.15-li*.05),hu=((id%24)/24)*6.283+un*.18,hv=.25+v*.75;return{r:[Math.cos(a)*r,y,Math.sin(a)*r],b:[Math.cos(a)*rb,yb,Math.sin(a)*rb],h:[16*Math.pow(Math.sin(hu),3)*.085*hv,(13*Math.cos(hu)-5*Math.cos(2*hu)-2*Math.cos(3*hu)-Math.cos(4*hu))*.085*hv+.35,Math.sin(id*1.3+v*2)*.55*(1-Math.abs(Math.cos(hu))*.45)*hv],c:L.c}})}});
+gr(6,8,(u,v)=>{const a=u*6.283,r=.09*Math.sin(v*3.14);return{r:[Math.cos(a)*r,.68+v*.15,Math.sin(a)*r],b:[Math.cos(a)*r,.4+v*.15,Math.sin(a)*r],h:[0,.35,0],c:[.2,.95,.45]}});
+gr(10,6,(u,v)=>{const a=u*6.283,r=.055,y=-.05-v*1.85,sx=Math.sin(v*4)*.05;return{r:[sx+Math.cos(a)*r,y,Math.sin(a)*r],b:[sx+Math.cos(a)*r,y,Math.sin(a)*r],h:[0,-.95-v*.4,0],c:[.15,.85,.4]}});
+[-1,1].forEach((sd,si)=>gr(6,6,(u,v)=>{const w=Math.sin(v*3.14)*.28,lx=sd*(.05+v*.75),lz=(u-.5)*2*w,ly=-.65-si*.35-v*.18+Math.abs(lz)*.25;return{r:[lx,ly,lz],b:[lx*.7,ly,lz*.7],h:[lx*.4,-.9,lz*.4],c:[.22,.9,.45]}}));
+function bf(ar,at,sz){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ar),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,at);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}
+bf(R,'aR',3);bf(B,'aB',3);bf(H3,'aH',3);bf(C,'aC',3);bf(U,'aU',2);bf(E,'aE',1);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
+const uM=gl.getUniformLocation(pr,'uM'),uB=gl.getUniformLocation(pr,'uB'),uH=gl.getUniformLocation(pr,'uH'),uT=gl.getUniformLocation(pr,'uT');gl.enable(gl.DEPTH_TEST);
+let sc=0;const cn=document.getElementById('cnt'),iv=setInterval(()=>{sc+=617;if(sc>=22186){sc=22186;clearInterval(iv)}cn.textContent=sc.toLocaleString()},28);
+let tB=0,cB=0,tH=0,cH=0,rY=0,rX=.55,cZ=3.6,cY=.15,dr=false,lX=0,lY=0,ft=true;
+window.sv=m=>{tH=0;if(m==='bud'){tB=1;rX=.25;cZ=3.6;cY=.2}else if(m==='stem'){tB=0;rX=.15;cZ=3.4;cY=-.75}else if(m==='heart'){tB=0;tH=1;rX=.15;cZ=4.1;cY=.15}else{tB=0;rX=.58;cZ=3.6;cY=.15}};
+window.th=()=>{tH=tH>.5?0:1;if(tH>0){tB=0;rX=.15;cZ=4.1;cY=.15}else{rX=.58;cZ=3.6}};
+cv.onpointerdown=e=>{dr=true;lX=e.clientX;lY=e.clientY;if(ft){ft=false;tm(true)}};onpointerup=()=>dr=false;
+onpointermove=e=>{if(!dr)return;rY+=(e.clientX-lX)*.01;rX=Math.max(-.4,Math.min(1.35,rX+(e.clientY-lY)*.008));lX=e.clientX;lY=e.clientY};
+function mvp(ry,rx,cz,cy){const f=1/Math.tan(.48),a=W/H,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);return new Float32Array([f/a*cy1,f*sx1*sy1,-cx1*sy1,-cx1*sy1,0,f*cx1,sx1,sx1,f/a*sy1,-f*sx1*cy1,cx1*cy1,cx1*cy1,0,-f*cy,cz,cz])}
+let t0=performance.now();(function lp(nw){requestAnimationFrame(lp);const el=(nw-t0)*.001;cB+=(tB-cB)*.05;cH+=(tH-cH)*.05;if(!dr)rY+=.006;gl.clearColor(.015,.004,.028,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uM,false,mvp(rY,rX,cZ,cY));gl.uniform1f(uB,cB);gl.uniform1f(uH,cH);gl.uniform1f(uT,1+Math.sin(el*5)*.04*cH);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0)})(t0);
 </script>
 </body>
 </html>
